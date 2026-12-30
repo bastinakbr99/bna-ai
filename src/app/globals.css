@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: 244 247 252;
+    --bg-panel: 255 255 255;
+    --bg-elevated: 241 245 249;
+    --bg-input: 248 250 252;
+    --text-primary: 15 23 42;
+    --text-secondary: 71 85 105;
+    --text-muted: 100 116 139;
+    --border-color: rgba(15, 23, 42, 0.09);
+  }
+
+  .dark {
+    --bg-canvas: 8 11 18;
+    --bg-panel: 15 20 31;
+    --bg-elevated: 22 29 45;
+    --bg-input: 11 15 25;
+    --text-primary: 241 245 249;
+    --text-secondary: 148 163 184;
+    --text-muted: 100 116 139;
+    --border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  * {
+    border-color: var(--border-color);
+  }
+
+  body {
+    background-color: rgb(var(--bg-canvas));
+    color: rgb(var(--text-primary));
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% -15%, rgba(14, 165, 233, 0.12), transparent),
+      radial-gradient(ellipse 55% 35% at 95% 5%, rgba(99, 102, 241, 0.09), transparent);
+    background-attachment: fixed;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 92% 8%, rgba(139, 92, 246, 0.12), transparent);
+  }
+}
+
+@layer components {
+  .bna-card {
+    @apply rounded-2xl border shadow-sm backdrop-blur-md transition-colors;
+    background-color: rgb(var(--bg-panel) / 0.92);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .dark .bna-card {
+    background-color: rgb(var(--bg-panel) / 0.82);
+    box-shadow: none;
+  }
+
+  .bna-input {
+    @apply rounded-xl border outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20;
+    background-color: rgb(var(--bg-input));
+    color: rgb(var(--text-primary));
+  }
+
+  .bna-input::placeholder {
+    color: rgb(var(--text-muted));
+  }
+
+  .bna-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 font-semibold text-white shadow-md shadow-sky-500/20 transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .bna-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border font-medium transition disabled:cursor-not-allowed disabled:opacity-40;
+    background-color: rgb(var(--bg-elevated) / 0.8);
+    color: rgb(var(--text-primary));
+  }
+
+  .bna-btn-secondary:hover {
+    background-color: rgb(var(--bg-elevated));
+  }
+
+  /* Markdown styling for both Light & Dark mode */
+  .ai-markdown p {
+    @apply mb-3 leading-relaxed last:mb-0;
+  }
+  .ai-markdown h1,
+  .ai-markdown h2,
+  .ai-markdown h3 {
+    @apply mb-2 mt-4 font-semibold first:mt-0;
+    color: rgb(var(--text-primary));
+  }
+  .ai-markdown h1 {
+    @apply text-lg;
+  }
+  .ai-markdown h2 {
+    @apply text-base;
+  }
+  .ai-markdown ul {
+    @apply mb-3 list-disc space-y-1 pl-5;
+  }
+  .ai-markdown ol {
+    @apply mb-3 list-decimal space-y-1 pl-5;
+  }
+  .ai-markdown code {
+    @apply rounded-md bg-sky-500/10 px-1.5 py-0.5 font-mono text-xs text-sky-700 dark:bg-white/10 dark:text-sky-300;
+  }
+  .ai-markdown pre {
+    @apply my-3 overflow-x-auto rounded-xl border bg-slate-900 p-3.5 text-slate-100 dark:bg-black/60;
+  }
+  .ai-markdown pre code {
+    @apply bg-transparent p-0 text-xs text-slate-100;
+  }
+  .ai-markdown blockquote {
+    @apply my-3 border-l-2 border-sky-500/60 pl-3 italic;
+    color: rgb(var(--text-secondary));
+  }
+  .ai-markdown strong {
+    @apply font-semibold;
+    color: rgb(var(--text-primary));
+  }
+  .ai-markdown hr {
+    @apply my-4;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
