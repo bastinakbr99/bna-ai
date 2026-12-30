@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.gitignore
+.vercel
+.env
+.env*.local
+*.docx
+npm-debug.log*
+README.md

@@ -59,6 +59,22 @@ Buka browser di [http://localhost:3000](http://localhost:3000).
 
 ---
 
+## Cara Menjalankan dengan Docker Compose
+
+Pastikan file `.env.local` sudah diisi `GROQ_API_KEY` dan/atau `GEMINI_API_KEY`, lalu jalankan:
+
+```bash
+# Bangun image & jalankan container BNA AI (port 3000)
+docker compose up -d --build
+
+# Cek status & healthcheck container
+docker compose ps
+```
+
+Akses aplikasi di [http://localhost:3000](http://localhost:3000) dan cek health endpoint di [http://localhost:3000/api/health](http://localhost:3000/api/health).
+
+---
+
 ## Cara Deploy Gratis ke Cloud (Vercel)
 
 1. Push folder proyek `bna-ai` ke repository **GitHub** kamu (file `.env.local` otomatis diabaikan oleh `.gitignore` sehingga API key aman).
